@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>American Healthcare: Is It Really For The People?</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js for responsive interactive graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Fonts: Playfair Display (Serif Display) & DM Sans (Crisp Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#FFF5F8',
+              100: '#FDE8EF',
+              200: '#FAD1DF',
+              300: '#F4ADC6',
+              400: '#E07A9F',
+              500: '#C95B84',
+              600: '#A84269',
+            },
+            berry: {
+              800: '#6E3B4E',
+              900: '#4A1D2F',
+            },
+            cream: '#FFFDFB'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 12px 40px -12px rgba(201, 91, 132, 0.16)',
+            glow: '0 0 28px rgba(224, 122, 159, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at 12% 10%, #FDE8EF 0%, #FFF5F8 36%, #FFFDFB 100%);
+      color: #4A1D2F;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* Subtle floating sparkle decoration */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .sparkle {
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Flip Card styles for Modern Healthcare Explainer */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner,
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom scrollbar in soft blush */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F4ADC6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E07A9F;
+    }
+
+    /* Works Cited hanging indent */
+    .mla-entry {
+      padding-left: 2rem;
+      text-indent: -2rem;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-berry-900 overflow-x-hidden">
+
+  <!-- ======================== -->
+  <!-- 1. STICKY GLASS NAVBAR   -->
+  <!-- ======================== -->
+  <header class="sticky top-0 z-50 border-b border-blush-200/70 bg-blush-50/75 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#overview" class="flex items-center gap-2 font-serif text-lg font-semibold tracking-tight text-berry-900 sm:text-xl">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-blush-200/80 text-xs text-blush-600">✦</span>
+        <span>State of the Economy Project</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-6 text-sm font-medium text-berry-800 md:flex">
+        <a href="#overview" class="transition hover:text-blush-500">Overview</a>
+        <a href="#history" class="transition hover:text-blush-500">History</a>
+        <a href="#data" class="transition hover:text-blush-500">Data &amp; Graphs</a>
+        <a href="#voices" class="transition hover:text-blush-500">Voices</a>
+        <a href="#comparison" class="transition hover:text-blush-500">U.S. vs. Europe</a>
+        <a href="#action" class="transition hover:text-blush-500">Take Action</a>
+        <a href="#works-cited" class="rounded-full border border-blush-300 bg-white/80 px-3.5 py-1.5 text-blush-600 transition hover:bg-blush-100">Works Cited</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menuBtn" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-xl border border-blush-200 bg-white/80 p-2 text-berry-900 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden border-t border-blush-200/70 bg-blush-50/95 px-4 pb-4 pt-2 md:hidden">
+      <nav class="flex flex-col gap-2 text-sm font-medium text-berry-800">
+        <a href="#overview" class="rounded-lg px-3 py-2 hover:bg-blush-100">Overview</a>
+        <a href="#history" class="rounded-lg px-3 py-2 hover:bg-blush-100">History</a>
+        <a href="#data" class="rounded-lg px-3 py-2 hover:bg-blush-100">Data &amp; Graphs</a>
+        <a href="#voices" class="rounded-lg px-3 py-2 hover:bg-blush-100">Voices</a>
+        <a href="#comparison" class="rounded-lg px-3 py-2 hover:bg-blush-100">U.S. vs. Europe</a>
+        <a href="#action" class="rounded-lg px-3 py-2 hover:bg-blush-100">Take Action</a>
+        <a href="#works-cited" class="rounded-lg px-3 py-2 text-blush-600 hover:bg-blush-100">Works Cited</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================== -->
+  <!-- 2. HERO SECTION          -->
+  <!-- ======================== -->
+  <section id="overview" class="relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
+    <!-- Decorative background blush orbs -->
+    <div class="pointer-events-none absolute -left-24 -top-20 h-72 w-72 rounded-full bg-blush-200/45 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-24 top-28 h-80 w-80 rounded-full bg-blush-300/30 blur-3xl"></div>
+
+    <!-- Subtle sparkle SVGs -->
+    <span class="sparkle pointer-events-none absolute left-[10%] top-20 text-lg text-blush-400">✦</span>
+    <span class="sparkle pointer-events-none absolute right-[12%] top-32 text-xl text-blush-300" style="animation-delay: 1.2s;">✧</span>
+    <span class="sparkle pointer-events-none absolute bottom-16 left-[18%] text-sm text-blush-400" style="animation-delay: 2s;">✦</span>
+
+    <div class="relative mx-auto max-w-5xl text-center">
+      <!-- Tag Pill -->
+      <div class="inline-flex items-center gap-2 rounded-full border border-blush-200 bg-white/80 px-4 py-1.5 text-xs font-medium tracking-wide text-blush-600 shadow-sm backdrop-blur">
+        <span>✦</span>
+        <span>AP Synthesis &amp; Economy &bull; By Eden Basu</span>
+      </div>
+
+      <!-- Display Title -->
+      <h1 class="mt-6 font-serif text-4xl font-semibold leading-tight tracking-tight text-berry-900 sm:text-5xl md:text-6xl">
+        American Healthcare,<br />
+        <span class="italic text-blush-500">Is It Really For the People?</span>
+      </h1>
+
+      <!-- Paradox Hook -->
+      <p class="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-berry-800 sm:text-lg">
+        An outpatient cancer surgery in the United States can move from screening to operating room in months, yet once it is all over arrives a paper bill worth hundred of thousand of dollars, even if the patient never stayed the night.
+      </p>
+
+      <!-- Highlighted Thesis Card -->
+      <div class="mx-auto mt-10 max-w-3xl rounded-3xl border border-blush-200/90 bg-blush-100/65 p-6 text-left shadow-soft backdrop-blur sm:p-8">
+        <div class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-blush-600">
+          <span>Thesis Statement</span>
+        </div>
+        <p class="font-serif text-base leading-relaxed text-berry-900 sm:text-lg">
+          Rising medical costs and persistent coverage gaps disproportionately trap low-income households in a cycle of financial instability, forcing families to choose between basic necessities and essential healthcare. To break this cycle, communities should expand Federally Qualified Health Centers and local medical-debt advocacy, giving low-income residents the same coordinated, affordable care that well-insured patients already receive.
+        </p>
+      </div>
+
+      <!-- Quick Key Stat Strip -->
+      <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="rounded-2xl border border-blush-200 bg-white/85 p-5 shadow-soft transition hover:-translate-y-1">
+          <div class="font-serif text-3xl font-bold text-blush-500 sm:text-4xl">73%</div>
+          <p class="mt-1 text-xs leading-snug text-berry-800 sm:text-sm">call affordability a “very big problem”</p>
+        </div>
+        <div class="rounded-2xl border border-blush-200 bg-white/85 p-5 shadow-soft transition hover:-translate-y-1">
+          <div class="font-serif text-3xl font-bold text-blush-500 sm:text-4xl">$15,843</div>
+          <p class="mt-1 text-xs leading-snug text-berry-800 sm:text-sm">U.S. healthcare spend per person</p>
+        </div>
+        <div class="rounded-2xl border border-blush-200 bg-white/85 p-5 shadow-soft transition hover:-translate-y-1">
+          <div class="font-serif text-3xl font-bold text-blush-500 sm:text-4xl">~27M</div>
+          <p class="mt-1 text-xs leading-snug text-berry-800 sm:text-sm">uninsured Americans today</p>
+        </div>
+        <div class="rounded-2xl border border-blush-200 bg-white/85 p-5 shadow-soft transition hover:-translate-y-1">
+          <div class="font-serif text-3xl font-bold text-blush-500 sm:text-4xl">77%</div>
+          <p class="mt-1 text-xs leading-snug text-berry-800 sm:text-sm">of lower-income adults want coverage guaranteed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- 3. INTERACTIVE TIMELINE  -->
+  <!-- ======================== -->
+  <section id="history" class="reveal mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-semibold uppercase tracking-widest text-blush-500">Historical Origins</span>
+      <h2 class="mt-2 font-serif text-3xl font-semibold text-berry-900 sm:text-4xl">
+        How It Happened: <span class="italic text-blush-500">1942–2010</span>
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-berry-800 sm:text-base">
+        Click any milestone below to explore how wartime accidents and policy compromises tied American healthcare to employment.
+      </p>
+    </div>
+
+    <!-- Interactive Milestone Selector Buttons -->
+    <div class="relative mt-10">
+      <div class="hidden h-0.5 w-full bg-blush-200 md:block md:translate-y-7"></div>
+      <div id="timelineNodes" class="relative z-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Active Milestone Detail Card -->
+    <div id="timelineDetail" class="mt-8 rounded-3xl border border-blush-200 bg-white/90 p-6 shadow-soft transition-all sm:p-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <span id="tlYear" class="inline-block rounded-full bg-blush-100 px-3.5 py-1 text-xs font-semibold text-blush-600">1942</span>
+          <h3 id="tlTitle" class="mt-3 font-serif text-2xl font-semibold text-berry-900">Stabilization Act Freezes Wages</h3>
+          <p id="tlDesc" class="mt-2 max-w-3xl text-sm leading-relaxed text-berry-800 sm:text-base"></p>
+          <blockquote id="tlQuote" class="mt-4 border-l-2 border-blush-400 pl-4 font-serif text-sm italic text-berry-900 sm:text-base"></blockquote>
+        </div>
+        <span id="tlSource" class="shrink-0 rounded-xl border border-blush-200 bg-blush-50 px-3 py-1.5 text-xs font-medium text-berry-800"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- 4. MODERN EXPLAINER GRID -->
+  <!-- ======================== -->
+  <section class="reveal mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-semibold uppercase tracking-widest text-blush-500">Healthcare 101</span>
+      <h2 class="mt-2 font-serif text-3xl font-semibold text-berry-900 sm:text-4xl">
+        How Modern Healthcare Works
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-berry-800 sm:text-base">
+        Hover or tap each card to reveal the plain-language definition behind the four terms that govern every American medical bill.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Card 1: Premium -->
+      <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front flex flex-col items-center justify-center rounded-3xl border border-blush-200 bg-white p-6 text-center shadow-soft">
+            <span class="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blush-100 text-2xl">💌</span>
+            <h3 class="font-serif text-2xl font-semibold text-berry-900">Premium</h3>
+            <p class="mt-2 text-xs text-blush-500">Tap or hover to flip</p>
+          </div>
+          <div class="flip-back flex flex-col justify-center rounded-3xl border border-blush-300 bg-blush-100 p-6 text-center shadow-glow">
+            <h4 class="font-serif text-lg font-semibold text-berry-900">Premium</h4>
+            <p class="mt-2 text-sm leading-relaxed text-berry-800">The fixed monthly fee you pay just to keep your health insurance plan active—whether you visit a doctor or not.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Deductible -->
+      <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front flex flex-col items-center justify-center rounded-3xl border border-blush-200 bg-white p-6 text-center shadow-soft">
+            <span class="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blush-100 text-2xl">🌸</span>
+            <h3 class="font-serif text-2xl font-semibold text-berry-900">Deductible</h3>
+            <p class="mt-2 text-xs text-blush-500">Tap or hover to flip</p>
+          </div>
+          <div class="flip-back flex flex-col justify-center rounded-3xl border border-blush-300 bg-blush-100 p-6 text-center shadow-glow">
+            <h4 class="font-serif text-lg font-semibold text-berry-900">Deductible</h4>
+            <p class="mt-2 text-sm leading-relaxed text-berry-800">The dollar amount you must pay out of your own pocket each year before your insurance begins covering most of your bills.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Copay -->
+      <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front flex flex-col items-center justify-center rounded-3xl border border-blush-200 bg-white p-6 text-center shadow-soft">
+            <span class="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blush-100 text-2xl">🎀</span>
+            <h3 class="font-serif text-2xl font-semibold text-berry-900">Copay</h3>
+            <p class="mt-2 text-xs text-blush-500">Tap or hover to flip</p>
+          </div>
+          <div class="flip-back flex flex-col justify-center rounded-3xl border border-blush-300 bg-blush-100 p-6 text-center shadow-glow">
+            <h4 class="font-serif text-lg font-semibold text-berry-900">Copay</h4>
+            <p class="mt-2 text-sm leading-relaxed text-berry-800">A flat fee (e.g., $20–$50) paid at the front desk every time you see a doctor, visit a specialist, or pick up a prescription.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Network -->
+      <div class="flip-card h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front flex flex-col items-center justify-center rounded-3xl border border-blush-200 bg-white p-6 text-center shadow-soft">
+            <span class="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blush-100 text-2xl">🫧</span>
+            <h3 class="font-serif text-2xl font-semibold text-berry-900">Network</h3>
+            <p class="mt-2 text-xs text-blush-500">Tap or hover to flip</p>
+          </div>
+          <div class="flip-back flex flex-col justify-center rounded-3xl border border-blush-300 bg-blush-100 p-6 text-center shadow-glow">
+            <h4 class="font-serif text-lg font-semibold text-berry-900">Network</h4>
+            <p class="mt-2 text-sm leading-relaxed text-berry-800">The specific doctors and hospitals contracted with your plan. Going “out of network” can leave you paying nearly the entire bill yourself.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- 5. DATA & GRAPHS         -->
+  <!-- ======================== -->
+  <section id="data" class="reveal mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-semibold uppercase tracking-widest text-blush-500">Quantitative Evidence</span>
+      <h2 class="mt-2 font-serif text-3xl font-semibold text-berry-900 sm:text-4xl">
+        Data &amp; Graphs
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-berry-800 sm:text-base">
+        National survey data and international comparisons reveal a healthcare system that costs more while leaving families more vulnerable.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Chart 1: Pew Research -->
+      <div class="rounded-3xl border border-blush-200 bg-white/95 p-6 shadow-soft sm:p-7">
+        <div class="mb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-blush-500">Pew Research Center (2025–2026)</span>
+          <h3 class="mt-1 font-serif text-xl font-semibold text-berry-900">Public Sentiment on Affordability &amp; Coverage</h3>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="pewChart"></canvas>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-berry-800">
+          In May 2026, 73% of U.S. adults called affordability a “very big problem” (up from 67% in Feb. 2025). In Dec. 2025, 66% overall—and 77% of lower-income adults—said the federal government has a responsibility to ensure coverage.
+        </p>
+      </div>
+
+      <!-- Chart 2: U.S. vs. Europe Spending Per Capita -->
+      <div id="comparison" class="rounded-3xl border border-blush-200 bg-white/95 p-6 shadow-soft sm:p-7">
+        <div class="mb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-blush-500">OECD 2026 / Peter G. Peterson Foundation</span>
+          <h3 class="mt-1 font-serif text-xl font-semibold text-berry-900">Annual Healthcare Spending Per Capita</h3>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="spendingChart"></canvas>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-berry-800">
+          The U.S. spends <strong>$15,843</strong> per person—roughly double the <strong>$7,779</strong> comparable OECD average. Even Switzerland (universal mandatory coverage) spends <strong>$10,634</strong>, saving over $5,000 per citizen.
+        </p>
+      </div>
+    </div>
+
+    <!-- Chart 3 / Comparison Cards + Brookings Counterargument -->
+    <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <!-- Drug Costs Card -->
+      <div class="rounded-3xl border border-blush-200 bg-white/90 p-6 shadow-soft">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blush-500">Medical Economics (2026)</span>
+        <h3 class="mt-1 font-serif text-lg font-semibold text-berry-900">Out-of-Pocket Rx Drugs</h3>
+        <div class="mt-5 space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-berry-900">
+              <span>United States</span>
+              <span>$400+ / yr</span>
+            </div>
+            <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-blush-100">
+              <div class="h-full w-full rounded-full bg-blush-500"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-berry-900">
+              <span>France (Universal)</span>
+              <span>&lt;$100 / yr</span>
+            </div>
+            <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-blush-100">
+              <div class="h-full w-1/4 rounded-full bg-blush-300"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Life Expectancy Card -->
+      <div class="rounded-3xl border border-blush-200 bg-white/90 p-6 shadow-soft">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blush-500">Commonwealth Fund (2026)</span>
+        <h3 class="mt-1 font-serif text-lg font-semibold text-berry-900">Life Expectancy Gap</h3>
+        <div class="mt-5 space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-berry-900">
+              <span>United States</span>
+              <span>~79 yrs</span>
+            </div>
+            <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-blush-100">
+              <div class="h-full w-[79%] rounded-full bg-blush-500"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-berry-900">
+              <span>Spain / Switzerland</span>
+              <span>~84 yrs</span>
+            </div>
+            <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-blush-100">
+              <div class="h-full w-[94%] rounded-full bg-blush-300"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brookings Counterargument Callout -->
+      <div class="rounded-3xl border border-blush-300 bg-blush-100/75 p-6 shadow-soft">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blush-600">Counterargument &amp; Rebuttal</span>
+        <h3 class="mt-1 font-serif text-lg font-semibold text-berry-900">Brookings Institution</h3>
+        <div class="mt-2 font-serif text-2xl font-bold text-blush-600">$977B Below</div>
+        <p class="mt-1.5 text-xs leading-relaxed text-berry-800">
+          2024 U.S. spending was ~$977B below 2010 projections (Cutler &amp; Klarnet). Yet macro GDP averages hide real household sticker shock—where an insured patient still sees a six-figure outpatient bill.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- 6. HUMAN VOICES          -->
+  <!-- ======================== -->
+  <section id="voices" class="reveal mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-semibold uppercase tracking-widest text-blush-500">Qualitative &amp; Lived Experience</span>
+      <h2 class="mt-2 font-serif text-3xl font-semibold text-berry-900 sm:text-4xl">
+        Human Voices &amp; The <span class="italic text-blush-500">“Zip Code” Divide</span>
+      </h2>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <!-- Featured Interview: Adrienne Stanley -->
+      <div class="rounded-3xl border border-blush-200 bg-white/95 p-6 shadow-soft sm:p-8 lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blush-100 pb-4">
+          <div>
+            <span class="rounded-full bg-blush-100 px-3 py-1 text-xs font-semibold text-blush-600">Personal Interview Spotlight</span>
+            <h3 class="mt-2 font-serif text-2xl font-semibold text-berry-900">Adrienne Stanley</h3>
+            <p class="text-xs text-berry-800">Breast Cancer Survivor &bull; Interviewed by Eden Basu, Dec. 19, 2026</p>
+          </div>
+          <span class="text-3xl text-blush-300">❝</span>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <!-- Pull Quote A -->
+          <div class="rounded-2xl bg-blush-50 p-4">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-blush-600">On Coordinated Care (“Chain of Command”)</span>
+            <p class="mt-1.5 font-serif text-sm italic leading-relaxed text-berry-900 sm:text-base">
+              “There was, like, a chain of command... They all communicated very effectively... There was no part of the process where I ever felt like I couldn't pay for something... besides co-pays, there was no out of pocket.”
+            </p>
+          </div>
+
+          <!-- Pull Quote B -->
+          <div class="rounded-2xl bg-blush-50 p-4">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-blush-600">On Geographic Inequality</span>
+            <p class="mt-1.5 font-serif text-sm italic leading-relaxed text-berry-900 sm:text-base">
+              “I think that in other parts of the country, people get their medical care... by going to the hospital or going to the ER... If you live in the South, or you live in the Midwest, where there's not as large a concentration of doctors, I think it's very different there.”
+            </p>
+          </div>
+
+          <!-- Pull Quote C -->
+          <div class="rounded-2xl bg-blush-50 p-4">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-blush-600">On Outpatient Bill Sticker Shock</span>
+            <p class="mt-1.5 font-serif text-sm italic leading-relaxed text-berry-900 sm:text-base">
+              “My cancer surgery was, like, several hundred thousand dollars... And I didn't even spend the night... You shouldn't be someone who has to confront that number knowing that no one, no plan is going to come in and help you.”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contrast Card: NPR Photo Essay -->
+      <div class="flex flex-col justify-between rounded-3xl border border-blush-200 bg-gradient-to-b from-blush-100/80 to-white p-6 shadow-soft sm:p-8">
+        <div>
+          <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-blush-600 shadow-sm">The Contrast</span>
+          <h3 class="mt-3 font-serif text-2xl font-semibold text-berry-900">Rural Seniors &amp; Coverage Gaps</h3>
+          <p class="mt-1 text-xs font-medium text-blush-600">NPR &bull; The Picture Show (Sept. 2024)</p>
+          <p class="mt-4 text-sm leading-relaxed text-berry-800">
+            While Stanley moved from mammogram to biopsy to diagnosis in under a month inside a major medical network (Penn Medicine), NPR’s photo essay documents older adults in rural communities facing clinic shortages, long travel burdens, and fractured coverage.
+          </p>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-blush-200 bg-white/90 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-blush-500">Key Takeaway</div>
+          <p class="mt-1 text-xs leading-relaxed text-berry-900">
+            The U.S. has the doctors and technology to deliver extraordinary care—the absence of that coordination in rural and low-income areas is a failure of distribution, not science.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- 7. TAKE ACTION SECTION   -->
+  <!-- ======================== -->
+  <section id="action" class="reveal mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-semibold uppercase tracking-widest text-blush-500">The Solution</span>
+      <h2 class="mt-2 font-serif text-3xl font-semibold text-berry-900 sm:text-4xl">
+        Take Action at the Community Level
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-berry-800 sm:text-base">
+        Because federal gridlock has stalled universal coverage since 1943, local communities can build immediate bridges right now.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <!-- Pillar 1 -->
+      <div class="rounded-3xl border border-blush-200 bg-white p-7 shadow-soft transition hover:-translate-y-1 sm:p-8">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blush-100 text-xl font-bold text-blush-600">01</div>
+        <h3 class="mt-4 font-serif text-2xl font-semibold text-berry-900">Expand FQHCs &amp; Patient Navigation</h3>
+        <p class="mt-3 text-sm leading-relaxed text-berry-800 sm:text-base">
+          Funding and supporting <strong>Federally Qualified Health Centers (FQHCs)</strong> alongside local patient navigation programs replicates the coordinated primary-care “chain of command” that protected Adrienne Stanley—moving care out of overburdened ERs and into preventive networks.
+        </p>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="rounded-3xl border border-blush-200 bg-white p-7 shadow-soft transition hover:-translate-y-1 sm:p-8">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blush-100 text-xl font-bold text-blush-600">02</div>
+        <h3 class="mt-4 font-serif text-2xl font-semibold text-berry-900">Medical-Debt Relief &amp; Billing Advocacy</h3>
+        <p class="mt-3 text-sm leading-relaxed text-berry-800 sm:text-base">
+          Local medical-debt relief funds and billing advocates challenge inflated hospital charges before they wreck credit scores or force families to skip rent and groceries—while building momentum behind the 77% of lower-income Americans who want stronger public guarantees.
+        </p>
+      </div>
+    </div>
+
+    <!-- Matthew Desmond Anchor Quote -->
+    <div class="mt-8 rounded-3xl border border-blush-300 bg-gradient-to-r from-blush-100 via-blush-50 to-blush-100 p-7 text-center shadow-soft sm:p-10">
+      <span class="text-xs font-semibold uppercase tracking-widest text-blush-600">Anchor Text &bull; Poverty, by America (p. 181)</span>
+      <blockquote class="mx-auto mt-4 max-w-3xl font-serif text-xl italic leading-relaxed text-berry-900 sm:text-2xl">
+        “All of us can learn from, support, and join movements led by those who have intimate knowledge of poverty’s many slights and humiliations.”
+      </blockquote>
+      <p class="mt-3 text-xs font-semibold text-blush-600">— Matthew Desmond</p>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- 8. COLLAPSIBLE WORKS CITED -->
+  <!-- ======================== -->
+  <section id="works-cited" class="reveal mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div class="overflow-hidden rounded-3xl border border-blush-200 bg-white/95 shadow-soft">
+      <button id="wcToggle" class="flex w-full items-center justify-between px-6 py-5 text-left transition hover:bg-blush-50 sm:px-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-blush-500">MLA </span>
+          <h2 class="font-serif text-2xl font-semibold text-berry-900">Works Cited</h2>
+        </div>
+        <span id="wcIcon" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-blush-100 text-lg text-blush-600 transition-transform duration-300">+</span>
+      </button>
+
+      <div id="wcContent" class="hidden border-t border-blush-100 px-6 pb-8 pt-5 text-xs leading-relaxed text-berry-800 sm:px-8 sm:text-sm">
+        <div class="space-y-3">
+          <p class="mla-entry">Cutler, David, and Clara Klarnet. “Has the United States Bent the Health Care Cost Curve?” <em>Brookings Papers on Economic Activity</em>, Brookings Institution, Mar. 2026, www.brookings.edu/articles/has-the-united-states-bent-the-health-care-cost-curve/.</p>
+          <p class="mla-entry">Desmond, Matthew. <em>Poverty, by America</em>. Crown, 2023.</p>
+          <p class="mla-entry">“The Employer-Health Insurance Connection: An ‘Accident of History.’” <em>The Hill</em>, 2019.</p>
+          <p class="mla-entry">“The Evolution of Employer-Sponsored Health Insurance.” <em>Remodel Health</em>, 2023.</p>
+          <p class="mla-entry">“The Future of Employer-Based Health Insurance.” <em>The Permanente Journal</em>, National Library of Medicine, 2007, pmc.ncbi.nlm.nih.gov/articles/PMC3057748/.</p>
+          <p class="mla-entry">“How Does the U.S. Healthcare System Compare to Other Countries?” <em>Peter G. Peterson Foundation</em>, 8 Dec. 2026, www.pgpf.org/article/how-does-the-us-healthcare-system-compare-to-other-countries/.</p>
+          <p class="mla-entry">“How Does U.S. Health Care Stack Up Globally? Not Well, According to New Data.” <em>Medical Economics</em>, 28 May 2026, www.medicaleconomics.com/view/how-does-u-s-health-care-stack-up-globally-not-well-according-to-new-data.</p>
+          <p class="mla-entry"><em>National Library of Medicine</em>. “A (Brief) History of Health Policy in the United States.” <em>PubMed Central</em>, pmc.ncbi.nlm.nih.gov/articles/PMC10810293/.</p>
+          <p class="mla-entry"><em>NPR</em>. “Photos: Older Adults and Seniors Navigating Rural Health Care.” <em>The Picture Show</em>, 5 Sept. 2024, www.npr.org/sections/the-picture-show/2024/09/05/g-s1-20446/photos-older-adults-seniors-health-care-rural.</p>
+          <p class="mla-entry"><em>Pew Research Center</em>. “Americans See Health Care Costs, Deficit, Inflation as Big Problems Facing the Nation.” 11 May 2026, www.pewresearch.org/politics/2026/05/11/americans-see-health-care-costs-deficit-inflation-as-big-problems-facing-the-nation/.</p>
+          <p class="mla-entry"><em>Pew Research Center</em>. “Most Americans Say Government Has a Responsibility to Ensure Health Care Coverage.” 10 Dec. 2025, www.pewresearch.org/short-reads/2025/12/10/most-americans-say-government-has-a-responsibility-to-ensure-health-care-coverage/.</p>
+          <p class="mla-entry">Stanley, Adrienne. Personal interview. Conducted by Eden Basu, 19 Dec. 2026.</p>
+          <p class="mla-entry"><em>The New York Times</em>. “Health Care Affordability Crisis.” 30 Nov. 2026, www.nytimes.com/2026/11/30/opinion/health-care-affordability-crisis.html.</p>
+          <p class="mla-entry"><em>The New York Times</em>. “Health Insurance Costs for Workers: Premiums and Deductibles.” 22 Oct. 2026, www.nytimes.com/2026/10/22/business/health-insurance-costs-workers-premiums-deductibles.html.</p>
+          <p class="mla-entry">Thomasson, Melissa A. “How Tax Policy Shaped US Health Insurance.” <em>NBER Working Paper Series</em>, no. 7543, National Bureau of Economic Research, 2000, www.nber.org/system/files/working_papers/w7543/w7543.pdf.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== -->
+  <!-- 9. FOOTER                -->
+  <!-- ======================== -->
+  <footer class="mt-10 border-t border-blush-200/70 bg-blush-50/70 py-8 text-center">
+    <p class="font-serif text-sm font-medium text-berry-900">
+      Eden Basu &bull; AP Lang Synthesis &amp; Economy Project &bull; December 2026
+    </p>
+    <p class="mt-1 text-xs text-blush-500">✦ American Healthcare: Is It Really For The People? ✦</p>
+  </footer>
+
+  <!-- ======================== -->
+  <!-- INTERACTIVITY & CHARTS   -->
+  <!-- ======================== -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Interactive Timeline Data (1942-2010)
+    const milestones = [
+      {
+        year: '1942',
+        title: 'Stabilization Act Freezes Wages',
+        desc: 'To curb wartime inflation during WWII, Congress froze wages—yet exempted employer-provided benefits. Employers quickly began offering health insurance to attract scarce workers.',
+        quote: '“The wage freeze, however, did not apply to employer-provided insurance and pension benefits.”',
+        source: 'The Hill; Remodel Health'
+      },
+      {
+        year: '1943',
+        title: 'Wagner-Murray-Dingell Bill Fails',
+        desc: 'Early lawmakers introduced a bill for universal comprehensive health insurance. Intense lobbying opposition blocked it from passing, keeping the U.S. on a private patchwork path.',
+        quote: '“The Wagner-Murray-Dingell bill included provisions for universal comprehensive health insurance... It did not pass.”',
+        source: 'National Library of Medicine'
+      },
+      {
+        year: '1940–1950',
+        title: 'Employer Coverage Explodes',
+        desc: 'Within a single decade, employer-sponsored health insurance became the dominant gateway to medical care for working American families.',
+        quote: '“Between 1940 and 1950, the number of Americans with such coverage grew from 21 million to 142 million.”',
+        source: 'The Permanente Journal'
+      },
+      {
+        year: '1954',
+        title: 'IRS Tax Exemption Locks It In',
+        desc: 'Congress permanently excluded employer health insurance contributions from employee taxable income, cementing the link between jobs and medical security.',
+        quote: '“Employer contributions to the health insurance plans of their employees were to be excluded from employee taxable income.”',
+        source: 'Thomasson, NBER'
+      },
+      {
+        year: '1965',
+        title: 'Medicare & Medicaid Created',
+        desc: 'With working-age adults tied to employer plans, Congress added targeted public safety-net patches: Medicare for seniors and Medicaid for certain low-income residents.',
+        quote: '“Patched gaps—leaving low-wage, part-time, and unemployed workers outside the core system.”',
+        source: 'Historical Synthesis'
+      },
+      {
+        year: '2010',
+        title: 'Affordable Care Act (ACA)',
+        desc: 'The ACA regulated individual insurance markets, barred denials for pre-existing conditions, and expanded coverage rules—yet left the underlying employer-based structure intact.',
+        quote: '“Expanded marketplace rules without replacing the fragmented multi-payer design.”',
+        source: 'Historical Synthesis'
+      }
+    ];
+
+    const timelineNodes = document.getElementById('timelineNodes');
+    const tlYear = document.getElementById('tlYear');
+    const tlTitle = document.getElementById('tlTitle');
+    const tlDesc = document.getElementById('tlDesc');
+    const tlQuote = document.getElementById('tlQuote');
+    const tlSource = document.getElementById('tlSource');
+
+    function selectMilestone(index) {
+      const m = milestones[index];
+      tlYear.textContent = m.year;
+      tlTitle.textContent = m.title;
+      tlDesc.textContent = m.desc;
+      tlQuote.textContent = m.quote;
+      tlSource.textContent = m.source;
+
+      document.querySelectorAll('.tl-btn').forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add('bg-blush-500', 'text-white', 'border-blush-500', 'shadow-glow');
+          btn.classList.remove('bg-white', 'text-berry-900', 'border-blush-200');
+        } else {
+          btn.classList.remove('bg-blush-500', 'text-white', 'border-blush-500', 'shadow-glow');
+          btn.classList.add('bg-white', 'text-berry-900', 'border-blush-200');
+        }
+      });
+    }
+
+    milestones.forEach((m, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'tl-btn rounded-2xl border border-blush-200 bg-white px-3 py-3 text-center transition hover:border-blush-400';
+      btn.innerHTML = `<div class="font-serif text-sm font-bold">${m.year}</div><div class="mt-0.5 text-[11px] opacity-85 line-clamp-1">${m.title.split(' ')[0]} ${m.title.split(' ')[1] || ''}</div>`;
+      btn.addEventListener('click', () => selectMilestone(index));
+      timelineNodes.appendChild(btn);
+    });
+    selectMilestone(0);
+
+    // Works Cited Accordion Toggle
+    const wcToggle = document.getElementById('wcToggle');
+    const wcContent = document.getElementById('wcContent');
+    const wcIcon = document.getElementById('wcIcon');
+    wcToggle.addEventListener('click', () => {
+      const isHidden = wcContent.classList.toggle('hidden');
+      wcIcon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(45deg)';
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Chart.js Initialization
+    window.addEventListener('load', () => {
+      // Shared typography defaults
+      Chart.defaults.font.family = '"DM Sans", sans-serif';
+      Chart.defaults.color = '#6E3B4E';
+
+      // Chart 1: Pew Research Sentiment
+      const pewCtx = document.getElementById('pewChart').getContext('2d');
+      new Chart(pewCtx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Affordability:\nFeb 2025',
+            'Affordability:\nMay 2026',
+            'Gov. Duty:\nAll Adults',
+            'Gov. Duty:\nLower-Income'
+          ],
+          datasets: [{
+            label: '% of U.S. Adults',
+            data: [67, 73, 66, 77],
+            backgroundColor: ['#F4ADC6', '#C95B84', '#E07A9F', '#A84269'],
+            borderRadius: 10,
+            barPercentage: 0.65
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#4A1D2F',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: { label: (ctx) => `${ctx.parsed.y}% of adults` }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: '#FDE8EF' },
+              ticks: { callback: (v) => v + '%' }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 2: Per Capita Healthcare Spending (OECD 2026)
+      const spendingCtx = document.getElementById('spendingChart').getContext('2d');
+      new Chart(spendingCtx, {
+        type: 'bar',
+        data: {
+          labels: ['United States', 'Switzerland\n(Europe Highest)', 'Comparable\nOECD Avg.'],
+          datasets: [{
+            label: 'USD Per Capita',
+            data: [15843, 10634, 7779],
+            backgroundColor: ['#C95B84', '#E07A9F', '#F4ADC6'],
+            borderRadius: 10,
+            barPercentage: 0.58
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#4A1D2F',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: { label: (ctx) => `$${ctx.parsed.y.toLocaleString()} / person` }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 18000,
+              grid: { color: '#FDE8EF' },
+              ticks: { callback: (v) => '$' + v.toLocaleString() }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
